@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QA Agent Ver.2</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">🧪 QA Agent <span class="brand-tag">Ver.2</span></h1>
+    <div class="controls">
+      <label class="ctl"><span class="ctl-label">Feature</span>
+        <select id="feature-select"></select></label>
+      <label class="ctl"><span class="ctl-label">Group by</span>
+        <select id="group-select"></select></label>
+      <label class="ctl toggle"><input type="checkbox" id="toggle-meta" /> 상세 컬럼</label>
+      <label class="ctl toggle"><input type="checkbox" id="toggle-moweb" /> moWeb</label>
+      <label class="ctl toggle"><input type="checkbox" id="toggle-be" /> BE</label>
+      <button id="progress-btn" class="btn">📊 진행률</button>
+      <button id="poll-btn" class="btn">↻ Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="error-banner" class="hidden"></div>
+    <div class="table-card">
+      <table id="tc-table"><thead></thead><tbody></tbody></table>
+    </div>
+  </main>
+
+  <div id="modal" class="hidden">
+    <div class="modal-box">
+      <div class="modal-head"><span class="modal-icon">🎫</span><h2>Jira 티켓 생성</h2></div>
+      <div class="modal-topbar">
+        <div id="modal-meta" class="modal-meta"></div>
+        <label class="field-inline">이슈 Priority
+          <select id="m-priority">
+            <option>P1</option><option>P2</option><option>P3</option>
+          </select></label>
+      </div>
+      <label class="field">이슈 제목 <span class="field-hint">Jira 이슈용 · TC 원본 제목 미변경</span>
+        <input type="text" id="m-title" placeholder="Jira 이슈 제목" /></label>
+      <div id="m-summary-preview" class="summary-preview"></div>
+      <label class="field">Steps to Produce <span class="field-hint">Jira 이슈용 · env·test account 포함 전체 · 편집값 그대로 반영 (TC 원본 미변경)</span>
+        <textarea id="m-steps" placeholder="재현 절차"></textarea></label>
+      <label class="field">Actual Result
+        <textarea id="m-actual" placeholder="실제 결과 (선택)"></textarea></label>
+      <label class="field">Expected Result
+        <textarea id="m-expected" placeholder="기대 결과를 입력하세요"></textarea></label>
+      <label class="field">첨부 파일 (이미지 / 동영상)
+        <input type="file" id="m-files" multiple /></label>
+      <div class="modal-actions">
+        <button id="m-cancel" class="btn ghost">취소</button>
+        <button id="m-confirm" class="btn primary">티켓 생성</button>
+      </div>
+    </div>
+  </div>
+  <div id="progress-modal" class="hidden">
+    <div class="modal-box">
+      <div class="modal-head"><span class="modal-icon">📊</span><h2>진행률</h2></div>
+      <div id="progress-body"></div>
+      <div class="modal-actions"><button id="pm-close" class="btn ghost">닫기</button></div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
